@@ -1,10 +1,11 @@
 class Solution {
     public int maxSubArray(int[] nums) {
-        int max=Integer.MIN_VALUE;
+        if(nums.length==1)return nums[0];
         int sum=0;
-        for(int x: nums){
+        int max=Integer.MIN_VALUE;
+        for(int x:nums){
             sum+=x;
-            max=Math.max(max,sum);
+            max=Math.max(sum,max);
             if(sum<0)sum=0;
         }
         return max;

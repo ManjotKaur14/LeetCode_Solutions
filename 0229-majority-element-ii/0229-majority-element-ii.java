@@ -1,23 +1,22 @@
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
-        
         int c1=0;
         int c2=0;
         int el1=0;
         int el2=0;
-        for(int i=0;i<nums.length;i++){
-            if(c1==0 && nums[i]!=el2){
-                el1=nums[i];
+        for(int x:nums){
+            if(c1==0 && x!=el2){
                 c1=1;
+                el1=x;
             }
-            else if(c2==0 && nums[i]!=el1){
-                el2=nums[i];
+            else if(c2==0 && x!=el1){
                 c2=1;
+                el2=x;
             }
-            else if( el1==nums[i]){
+            else if(el1==x){
                 c1++;
             }
-            else if(el2==nums[i]){
+            else if(x==el2){
                 c2++;
             }
             else{
@@ -28,19 +27,22 @@ class Solution {
         }
         c1=0;
         c2=0;
-        for(int x:nums){
-            if(x==el1)c1++;
-            else if(x==el2)c2++;
+        for(int c:nums){
+            if(c==el1){
+                c1++;
+            }
+            else if(c==el2){
+                c2++;
+            }
         }
-        ArrayList<Integer> ans = new ArrayList<>();
+        ArrayList<Integer> l=new ArrayList<>();
         if(c1>nums.length/3){
-            ans.add(el1);
-
+            l.add(el1);
         }
         if(c2>nums.length/3){
-            ans.add(el2);
+            l.add(el2);
         }
-       return ans;
-        
+        return l;
+
     }
 }
